@@ -882,7 +882,8 @@ namespace Observatory.PluginManagement
                         }
                     }
 
-                    foreach (var runtimeTarget in dependency.Value.RuntimeTargets.Where(rt => rt.Value.Rid == "win-x64"))
+                    string rid = (RuntimeInformation.IsOSPlatform(OSPlatform.Linux)) ? "linux-x64" : "win-x64";
+                    foreach (var runtimeTarget in dependency.Value.RuntimeTargets.Where(rt => rt.Value.Rid == rid))
                     {
                         var rtLibName = runtimeTarget.Key;
                         bundle.Files.TryGetValue(rtLibName, out byte[]? rtBytes);
